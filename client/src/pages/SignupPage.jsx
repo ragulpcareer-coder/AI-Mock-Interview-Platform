@@ -123,9 +123,9 @@ export default function SignupPage() {
         style={{
           position: "absolute",
           inset: 0,
-          background: "radial-gradient(circle at 50% 40%, rgba(11, 15, 25, 0.42) 0%, rgba(7, 9, 15, 0.78) 100%)",
-          backdropFilter: "blur(6px)",
-          WebkitBackdropFilter: "blur(6px)",
+          background: "radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.18) 0%, rgba(15, 23, 42, 0.48) 100%)",
+          backdropFilter: "blur(3px)",
+          WebkitBackdropFilter: "blur(3px)",
           pointerEvents: "none",
           zIndex: 0,
         }}

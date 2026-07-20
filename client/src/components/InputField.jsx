@@ -86,13 +86,15 @@ export default function InputField({
             height: 52,
             paddingLeft: 46,
             paddingRight: rightElement ? 46 : 16,
-            background: "rgba(30, 41, 59, 0.6)",
-            border: `1px solid ${error ? "var(--accent-red)" : "var(--border-default)"}`,
+            background: "rgba(255, 255, 255, 0.94)",
+            border: `1.5px solid ${error ? "var(--accent-red)" : "rgba(203, 213, 225, 0.8)"}`,
             borderRadius: "14px",
-            color: "var(--text-primary)",
+            color: "#0f172a",
             fontSize: 15,
+            fontWeight: 500,
             fontFamily: "var(--font-sans)",
             outline: "none",
+            boxShadow: "0 2px 8px rgba(0,0,0,0.06)",
             transition: "border-color var(--transition-fast), box-shadow var(--transition-fast)",
           }}
         />

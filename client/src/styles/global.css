@@ -219,6 +219,29 @@ select {
   color: var(--text-primary);
 }
 
+/* Fix native select option visibility across browsers (Chrome/Edge/Safari white-on-white fix) */
+select {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+}
+
+select option {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  padding: 8px 12px;
+}
+
+[data-theme="daylight"] select option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+optgroup {
+  background-color: #0f172a !important;
+  color: var(--accent) !important;
+  font-weight: 700;
+}
+
 ::selection {
   background: var(--accent-dim);
 }
@@ -694,17 +717,22 @@ strong {
 }
 .pill-button {
   cursor: pointer;
-  transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
-  font-weight: 500;
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  transition: all var(--transition-fast);
+  font-weight: 600;
 }
 .pill-button:hover {
   border-color: var(--border-accent);
   color: var(--accent);
+  background: var(--accent-dim);
 }
 .pill-button.active {
-  background: var(--accent-dim);
-  border-color: var(--border-accent);
-  color: var(--accent);
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #07090f !important;
+  box-shadow: 0 0 16px var(--accent-glow);
 }
 .rubric-pill-row {
   display: flex;

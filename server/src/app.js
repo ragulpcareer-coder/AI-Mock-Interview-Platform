@@ -112,7 +112,12 @@ export function createApp() {
   app.use(
     cors({
       origin(origin, callback) {
-        if (!origin || getAllowedOrigins().includes(origin)) {
+        if (
+          !origin ||
+          getAllowedOrigins().includes(origin) ||
+          origin.endsWith(".vercel.app") ||
+          origin.endsWith(".onrender.com")
+        ) {
           callback(null, true);
           return;
         }
