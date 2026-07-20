@@ -104,7 +104,11 @@ export default function SignupPage() {
     <div
       style={{
         minHeight: "100vh",
-        background: "var(--bg-void)",
+        backgroundImage: "url('/login-bg.jpg')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        backgroundAttachment: "fixed",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -112,9 +116,21 @@ export default function SignupPage() {
         boxSizing: "border-box",
         position: "relative",
         overflow: "hidden",
-        padding: "24px 16px",
+        padding: "36px 16px",
       }}
     >
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: "radial-gradient(circle at 50% 40%, rgba(11, 15, 25, 0.42) 0%, rgba(7, 9, 15, 0.78) 100%)",
+          backdropFilter: "blur(6px)",
+          WebkitBackdropFilter: "blur(6px)",
+          pointerEvents: "none",
+          zIndex: 0,
+        }}
+      />
+
       <div
         style={{
           position: "absolute",
@@ -123,9 +139,10 @@ export default function SignupPage() {
           width: 500,
           height: 500,
           borderRadius: "50%",
-          background: "rgba(56,199,255,0.07)",
+          background: "rgba(56,199,255,0.08)",
           filter: "blur(120px)",
           pointerEvents: "none",
+          zIndex: 1,
         }}
       />
 
@@ -133,19 +150,19 @@ export default function SignupPage() {
         className="login-card animate-fade-slide-up"
         style={{
           width: "100%",
-          maxWidth: "min(480px, calc(100vw - 32px))",
-          background: "var(--glass-bg)",
-          backdropFilter: "blur(20px)",
-          WebkitBackdropFilter: "blur(20px)",
-          border: "1px solid var(--glass-border)",
-          borderRadius: "var(--radius-xl)",
-          boxShadow: "var(--shadow-lg), var(--shadow-accent)",
+          maxWidth: "min(520px, calc(100vw - 32px))",
+          padding: "44px 40px",
+          background: "rgba(15, 23, 42, 0.72)",
+          backdropFilter: "blur(24px)",
+          WebkitBackdropFilter: "blur(24px)",
+          border: "1px solid rgba(255, 255, 255, 0.16)",
+          borderRadius: "28px",
+          boxShadow: "0 24px 60px rgba(0, 0, 0, 0.45), 0 0 36px rgba(56, 199, 255, 0.15)",
           display: "flex",
           flexDirection: "column",
-          gap: 20,
+          gap: 24,
           position: "relative",
-          zIndex: 1,
-          padding: "32px",
+          zIndex: 2,
         }}
       >
         <LogoBrand />

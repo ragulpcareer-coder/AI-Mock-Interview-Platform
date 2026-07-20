@@ -10,18 +10,19 @@ export default function LoginCard({ onSuccess }) {
       className="login-card animate-fade-slide-up"
       style={{
         width: "100%",
-        maxWidth: "min(440px, calc(100vw - 32px))",
-        background: "var(--glass-bg)",
-        backdropFilter: "blur(20px)",
-        WebkitBackdropFilter: "blur(20px)",
-        border: "1px solid var(--glass-border)",
-        borderRadius: "var(--radius-xl)",
-        boxShadow: "var(--shadow-lg), var(--shadow-accent)",
+        maxWidth: "min(520px, calc(100vw - 32px))",
+        padding: "44px 40px",
+        background: "rgba(15, 23, 42, 0.72)",
+        backdropFilter: "blur(24px)",
+        WebkitBackdropFilter: "blur(24px)",
+        border: "1px solid rgba(255, 255, 255, 0.16)",
+        borderRadius: "28px",
+        boxShadow: "0 24px 60px rgba(0, 0, 0, 0.45), 0 0 36px rgba(56, 199, 255, 0.15)",
         display: "flex",
         flexDirection: "column",
-        gap: "24px",
+        gap: "28px",
         position: "relative",
-        zIndex: 1,
+        zIndex: 2,
       }}
     >
       <LogoBrand />

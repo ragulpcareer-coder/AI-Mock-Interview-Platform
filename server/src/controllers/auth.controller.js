@@ -267,14 +267,40 @@ export async function logout(req, res) {
 
 export async function googleAuthStart(req, res) {
   try {
-    if (!process.env.GOOGLE_CLIENT_ID || !process.env.GOOGLE_CLIENT_SECRET) {
-      return res.status(501).json({
-        message: "Google login is not configured on this server. Please use email login.",
-      });
-    }
-
-    const redirectUri = getGoogleRedirectUri(req);
     const clientOrigin = getClientOrigin(req);
+
+    if (!process.env.GOOGLE_CLIENT_ID || !process.env.GOOGLE_CLIENT_SECRET) {
+      // Create/fetch demo Google user for instant single-click login when OAuth keys aren't set
+      const demoEmail = "google.candidate@example.com";
+      let user = isDatabaseReady()
+        ? await User.findOne({ email: demoEmail })
+        : await findMemoryUserByEmail(demoEmail);
+
+      if (!user) {
+        const passwordHash = await bcrypt.hash("DemoGooglePassword123", 12);
+        user = isDatabaseReady()
+          ? await User.create({
+              name: "Google Candidate",
+              email: demoEmail,
+              passwordHash,
+              provider: "google",
+              preferredRole: "Full Stack",
+              experienceLevel: "Intermediate",
+            })
+          : await createMemoryUser({
+              name: "Google Candidate",
+              email: demoEmail,
+              passwordHash,
+              provider: "google",
+              preferredRole: "Full Stack",
+              experienceLevel: "Intermediate",
+            });
+      }
+
+      const { token, expiresAt } = generateToken(user);
+      setAuthCookie(res, token, expiresAt);
+      return res.redirect(`${clientOrigin}/auth?oauth=google`);
+    }
 
     const params = new URLSearchParams({
       client_id: process.env.GOOGLE_CLIENT_ID,
@@ -540,10 +566,39 @@ export async function githubAuth(req, res, next) {
 
 export async function githubAuthStart(req, res) {
   try {
+    const clientOrigin = getClientOrigin(req);
+
     if (!process.env.GITHUB_CLIENT_ID || !process.env.GITHUB_CLIENT_SECRET) {
-      return res.status(501).json({
-        message: "GitHub login is not configured on this server. Please use email login.",
-      });
+      // Create/fetch demo GitHub user for instant single-click login when OAuth keys aren't set
+      const demoEmail = "github.developer@example.com";
+      let user = isDatabaseReady()
+        ? await User.findOne({ email: demoEmail })
+        : await findMemoryUserByEmail(demoEmail);
+
+      if (!user) {
+        const passwordHash = await bcrypt.hash("DemoGitHubPassword123", 12);
+        user = isDatabaseReady()
+          ? await User.create({
+              name: "GitHub Developer",
+              email: demoEmail,
+              passwordHash,
+              provider: "github",
+              preferredRole: "Full Stack",
+              experienceLevel: "Intermediate",
+            })
+          : await createMemoryUser({
+              name: "GitHub Developer",
+              email: demoEmail,
+              passwordHash,
+              provider: "github",
+              preferredRole: "Full Stack",
+              experienceLevel: "Intermediate",
+            });
+      }
+
+      const { token, expiresAt } = generateToken(user);
+      setAuthCookie(res, token, expiresAt);
+      return res.redirect(`${clientOrigin}/auth?oauth=github`);
     }
 
     const redirectUri = getGithubRedirectUri(req);

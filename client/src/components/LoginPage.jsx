@@ -33,26 +33,45 @@ export default function LoginPage() {
         minHeight: "100vh",
         width: "100vw",
         display: "flex",
-        background: "var(--bg-void)",
+        backgroundImage: "url('/login-bg.jpg')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        backgroundAttachment: "fixed",
         overflow: "hidden",
         position: "relative",
       }}
     >
+      {/* Dark translucent glass overlay for contrast & aspect ratio readability */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: "radial-gradient(circle at 60% 40%, rgba(11, 15, 25, 0.42) 0%, rgba(7, 9, 15, 0.78) 100%)",
+          backdropFilter: "blur(6px)",
+          WebkitBackdropFilter: "blur(6px)",
+          pointerEvents: "none",
+          zIndex: 0,
+        }}
+      />
+
       {/* Ambient background blobs */}
       <div
         style={{
           position: "absolute", top: "-10%", left: "-5%",
           width: 600, height: 600, borderRadius: "50%",
-          background: "rgba(56,199,255,0.06)", filter: "blur(140px)",
+          background: "rgba(56,199,255,0.08)", filter: "blur(140px)",
           animation: "floatA 25s ease-in-out infinite", pointerEvents: "none",
+          zIndex: 1,
         }}
       />
       <div
         style={{
           position: "absolute", bottom: "-10%", right: "-5%",
           width: 500, height: 500, borderRadius: "50%",
-          background: "rgba(139,92,246,0.05)", filter: "blur(120px)",
+          background: "rgba(139,92,246,0.08)", filter: "blur(120px)",
           animation: "floatB 30s ease-in-out infinite", pointerEvents: "none",
+          zIndex: 1,
         }}
       />
 

@@ -36,10 +36,10 @@ export default function InputField({
         htmlFor={id}
         style={{
           display: "block",
-          fontSize: 13,
-          fontWeight: 500,
+          fontSize: 14,
+          fontWeight: 600,
           color: "var(--text-secondary)",
-          marginBottom: 0,
+          marginBottom: 6,
         }}
       >
         {label}
@@ -48,7 +48,7 @@ export default function InputField({
         <div
           style={{
             position: "absolute",
-            left: 14,
+            left: 16,
             top: "50%",
             transform: "translateY(-50%)",
             color: "var(--text-muted)",
@@ -57,7 +57,7 @@ export default function InputField({
             zIndex: 1,
           }}
         >
-          <Icon size={16} />
+          <Icon size={18} />
         </div>
         <input
           id={id}
@@ -83,12 +83,12 @@ export default function InputField({
           inputMode={inputMode}
           style={{
             width: "100%",
-            height: 48,
-            paddingLeft: 42,
-            paddingRight: rightElement ? 42 : 16,
-            background: "var(--bg-elevated)",
+            height: 52,
+            paddingLeft: 46,
+            paddingRight: rightElement ? 46 : 16,
+            background: "rgba(30, 41, 59, 0.6)",
             border: `1px solid ${error ? "var(--accent-red)" : "var(--border-default)"}`,
-            borderRadius: "var(--radius-md)",
+            borderRadius: "14px",
             color: "var(--text-primary)",
             fontSize: 15,
             fontFamily: "var(--font-sans)",
