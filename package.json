@@ -1,0 +1,25 @@
+{
+  "name": "signal-hire-platform",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev:client": "npm --workspace client run dev",
+    "dev:server": "npm --workspace server run dev",
+    "build": "npm --workspace client run build",
+    "lint": "eslint client/src server/src",
+    "test": "node --test server/src/__tests__/*.test.js",
+    "start": "npm --workspace server run start"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.4.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.6.0",
+    "ws": "^8.21.0"
+  }
+}

@@ -1,0 +1,15 @@
+node_modules
+dist
+coverage
+*.log
+*.err.log
+.env
+.env.local
+.DS_Store
+client/.env
+client/.env.local
+server/.env
+server/.env.local
+server/uploads
+local_store.json
+server/data/local_store.json
